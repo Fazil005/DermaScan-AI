@@ -1,0 +1,749 @@
+/* ─────────────────────────────────────────────
+   DermaScan AI — App.css
+   Full replacement. Do not merge with old file.
+───────────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── App shell ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.ds-header {
+  background: #0f4c2a;
+}
+
+.ds-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ds-logo {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.ds-header-text h1 {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.ds-header-text p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ds-badge {
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── Tab nav ── */
+.ds-nav {
+  background: #0a3a1f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ds-nav-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 0;
+}
+
+.ds-nav-tab {
+  padding: 11px 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s;
+  font-family: inherit;
+}
+
+.ds-nav-tab.active {
+  color: white;
+  border-bottom-color: #4ade80;
+}
+
+.ds-nav-tab:hover:not(.active) {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Main content ── */
+.ds-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  width: 100%;
+  flex: 1;
+}
+
+/* ── Tab sections ── */
+.ds-section {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ds-section.active {
+  display: flex;
+}
+
+/* ── Card ── */
+.ds-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: 1px solid #e2e8f0;
+}
+
+.ds-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ds-card-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 16px;
+  padding-left: 21px;
+}
+
+/* ── Upload zone ── */
+.ds-upload-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #f8fafc;
+  margin-bottom: 14px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-upload-zone:hover {
+  border-color: #0f4c2a;
+  background: #f0fdf4;
+}
+
+.ds-upload-zone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+}
+
+.ds-upload-zone-inner span.icon {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.ds-upload-zone-inner p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.ds-upload-zone-inner small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+/* ── Buttons ── */
+.ds-btn {
+  width: 100%;
+  padding: 12px;
+  background: #0f4c2a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.ds-btn:hover:not(:disabled) {
+  background: #0a3a1f;
+}
+
+.ds-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ds-btn.loading {
+  background: #166534;
+}
+
+.ds-btn.secondary {
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.ds-btn.secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.ds-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.ds-btn-row .ds-btn {
+  flex: 1;
+  width: auto;
+  font-size: 12px;
+  padding: 10px 8px;
+}
+
+/* ── Risk banner ── */
+.ds-risk-banner {
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid;
+}
+
+.ds-risk-banner.high {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.ds-risk-banner.moderate {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.ds-risk-banner.low {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.ds-risk-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.ds-risk-banner.high .ds-risk-icon {
+  background: #fee2e2;
+}
+
+.ds-risk-banner.moderate .ds-risk-icon {
+  background: #fef3c7;
+}
+
+.ds-risk-banner.low .ds-risk-icon {
+  background: #dcfce7;
+}
+
+.ds-risk-info {
+  flex: 1;
+}
+
+.ds-risk-level {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 2px;
+}
+
+.ds-risk-banner.high .ds-risk-level { color: #dc2626; }
+.ds-risk-banner.moderate .ds-risk-level { color: #d97706; }
+.ds-risk-banner.low .ds-risk-level { color: #16a34a; }
+
+.ds-risk-condition {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 1px;
+}
+
+.ds-risk-sub {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ds-conf-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ds-risk-banner.high .ds-conf-pill {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.ds-risk-banner.moderate .ds-conf-pill {
+  background: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.ds-risk-banner.low .ds-conf-pill {
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #86efac;
+}
+
+/* ── Detail grid ── */
+.ds-detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ds-detail-box {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+}
+
+.ds-detail-label {
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+.ds-detail-val {
+  font-size: 13px;
+  color: #0f172a;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Action bar ── */
+.ds-action-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.ds-action-bar span.icon {
+  font-size: 17px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Callout boxes ── */
+.ds-callout {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid;
+  font-size: 13px;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.ds-callout span.icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ds-callout.danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.ds-callout.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.ds-callout.success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.ds-callout.info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+/* ── Disclaimer ── */
+.ds-disclaimer {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.ds-disclaimer span.icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Questionnaire ── */
+.ds-question-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.ds-question-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.ds-question-weight {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.ds-answer-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ds-answer-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #64748b;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.ds-answer-btn.yes.selected {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.ds-answer-btn.no.selected {
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #86efac;
+}
+
+/* ── Adjusted result factors ── */
+.ds-factors-box {
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid;
+  margin-bottom: 12px;
+}
+
+.ds-factors-box.upgraded {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.ds-factors-box.unchanged {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.ds-factors-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ds-factors-box.upgraded .ds-factors-title { color: #92400e; }
+.ds-factors-box.unchanged .ds-factors-title { color: #166534; }
+
+.ds-factor-item {
+  font-size: 13px;
+  color: #374151;
+  padding: 4px 0 4px 10px;
+  border-left: 2px solid #f59e0b;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+/* ── Heatmap interpretation ── */
+.ds-heatmap-interp {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid;
+  font-size: 13px;
+  margin-top: 12px;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.ds-heatmap-interp span.icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.ds-heatmap-interp.positive { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+.ds-heatmap-interp.caution  { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.ds-heatmap-interp.negative { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+/* ── Inconclusive card ── */
+.ds-inconclusive {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.ds-inconclusive h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #92400e;
+}
+
+.ds-inconclusive p {
+  font-size: 13px;
+  color: #78350f;
+  line-height: 1.6;
+}
+
+.ds-top2-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: white;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  border: 1px solid #fde68a;
+}
+
+.ds-top2-item span:first-child { font-weight: 600; color: #0f172a; }
+.ds-top2-item span:last-child  { color: #64748b; }
+
+/* ── Quality fail / error ── */
+.ds-quality-fail {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.ds-quality-fail h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #991b1b;
+}
+
+.ds-quality-fail p {
+  font-size: 13px;
+  color: #7f1d1d;
+  line-height: 1.6;
+}
+
+/* ── Research tab: table ── */
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ds-table th {
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ds-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+}
+
+.ds-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ds-table tr.selected-row td {
+  background: #fffbeb;
+}
+
+.ds-selected-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #d97706;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+
+/* ── Confusion matrix toggle ── */
+.ds-matrix-toggle {
+  width: 100%;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.ds-matrix-toggle:hover { background: #f1f5f9; }
+
+/* ── How it works steps ── */
+.ds-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ds-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.ds-step-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: #0f4c2a;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ds-step-text {
+  padding-top: 4px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* ── Footer ── */
+.ds-footer {
+  background: #0f172a;
+  color: #475569;
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 12px;
+  line-height: 1.9;
+}
